@@ -1,0 +1,15 @@
+{
+    "name": "{{ APP_ENV }}-{{ APP_VARIANT }}-{{ name }}",
+    "config": {
+        "connector.class": "com.google.pubsub.kafka.source.CloudPubSubSourceConnector",
+        "tasks.max": {{ max_tasks | default(1) | int }},
+        "kafka.topic": "{{ kafka_topic }}",
+        "cps.project": "{{ GCP_PROJECT_ID }}",
+        "gcp.credentials.file.path": "{{ GCP_CREDENTIALS_PATH | default('/secrets/gcp_sa_creds.json') }}",
+        "cps.subscription": "{{ pub_sub_subscription }}",
+        "kafka.record.headers": "true",
+        "kafka.key.attribute": "{{ kafka_key_attribute | default('message_key') }}",
+        "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+        "value.converter": "org.apache.kafka.connect.storage.StringConverter"
+    }
+}

@@ -1,0 +1,6 @@
+# Example source connector configuration
+- name: example-ingest
+  kafka_topic: my-kafka-topic
+  pub_sub_subscription: my-pubsub-subscription
+  max_tasks: 1
+  kafka_key_attribute: message_key

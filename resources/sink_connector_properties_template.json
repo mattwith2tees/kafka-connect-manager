@@ -1,0 +1,16 @@
+{
+    "name": "{{ APP_ENV }}-{{ APP_VARIANT }}-{{ name }}",
+    "config": {
+        "connector.class": "com.google.pubsub.kafka.sink.CloudPubSubSinkConnector",
+        "metadata.publish": "true",
+        "tasks.max": {{ max_tasks | default(1) | int }},
+        "topics": "{{ kafka_topic }}",
+        "cps.project": "{{ GCP_PROJECT_ID }}",
+        "gcp.credentials.file.path": "{{ GCP_CREDENTIALS_PATH | default('/secrets/gcp_sa_creds.json') }}",
+        "cps.topic": "{{ pub_sub_topic }}",
+        "headers.publish": "{{ headers_publish | default(true) | lower }}",
+        "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+        "value.converter": "org.apache.kafka.connect.storage.StringConverter",
+        "key.converter.schemas.enable": "{{ schemas_enable | default(false) | lower }}"
+    }
+}

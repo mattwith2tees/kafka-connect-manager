@@ -1,0 +1,8 @@
+# Example connector configuration
+# Each connector will be rendered using the Jinja2 template
+- name: example-events
+  kafka_topic: my-kafka-topic
+  pub_sub_topic: my-pubsub-topic
+  max_tasks: 1
+  headers_publish: true
+  schemas_enable: false
